@@ -232,7 +232,16 @@ Scopes: `repo`, `themes`, `storage`, `surfaces`, `engine`, `picker`, `tests`, `d
 
 ## Pull requests
 
+Changes to `main` go through pull requests: CI (`Check`) and CodeQL (`Analyze`) must pass, and
+squash merge is the only merge method.
+
+**Tests:** new or changed behavior comes with tests in the same pull request: unit tests in
+`tests/unit` for logic, Playwright in `tests/e2e` for what only shows on x.com. A bug fix adds a
+test that fails without the fix. Docs, styling and new built-in themes (covered by
+`derive.test.ts`) need none.
+
 - [ ] `pnpm check` passes.
+- [ ] New or changed behavior has tests (see above).
 - [ ] `pnpm build` succeeds and you tested the change on x.com in Chrome.
 - [ ] Visual changes include before and after screenshots in a light and a dark theme.
 - [ ] New code files, including tests, scripts and config, start with

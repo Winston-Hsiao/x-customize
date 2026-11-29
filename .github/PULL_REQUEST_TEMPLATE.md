@@ -9,6 +9,7 @@
 ## Checklist
 
 - [ ] `pnpm check` passes (typecheck, lint, unit tests)
+- [ ] New or changed behavior has tests; a bug fix includes a test that fails without it
 - [ ] `pnpm build` succeeds and the change was tested on x.com in Chrome
 - [ ] Visual changes include screenshots above
 - [ ] New code files start with the `GPL-3.0-only` SPDX header
