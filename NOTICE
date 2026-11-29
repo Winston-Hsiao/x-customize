@@ -1,0 +1,119 @@
+x-customize
+Copyright (C) 2026 Winston Hsiao and x-customize contributors
+
+x-customize is free software under the GNU General Public License, version 3
+only (GPL-3.0-only); the full text is in LICENSE. Every packaged build of the
+extension includes LICENSE and this NOTICE.
+
+"X" and "x.com" are trademarks of X Corp. x-customize is an independent
+project, not affiliated with, endorsed by or sponsored by X Corp.
+
+
+Built-in themes
+===============
+
+The first ten built-in themes in src/theme/builtin.ts were pulled from
+Monkeytype's theme list at commit 66cda5c:
+
+  Monkeytype, by the Monkeytype project and its contributors
+  https://github.com/monkeytypegame/monkeytype
+  https://github.com/monkeytypegame/monkeytype/blob/66cda5ca1b138bd786d3c7c43a8ae606da98978e/frontend/src/ts/constants/themes.ts
+  License: GPL-3.0. Its package.json declares "license": "GPL-3.0" and its
+  LICENSE file is the GNU GPL version 3 text.
+
+Only the palette values were taken; no Monkeytype source code is copied. The
+theme ids and hex values are unchanged. x-customize uses eight of the ten
+color fields (bg, main, caret, sub, subAlt, text, error, errorExtra) and
+omits colorfulError and colorfulErrorExtra. Per-theme authorship is recorded
+in the Monkeytype repository's history.
+
+Where each palette comes from:
+
+  serika dark, serika, carbon, aurora
+    Monkeytype; its source names no external origin.
+
+  The following use colors from palettes published under the MIT License.
+  Copyright lines are quoted from each project's license file:
+
+  nord, from Nord (https://github.com/nordtheme/nord)
+    Copyright (c) 2016-present Sven Greb <development@svengreb.de> (https://www.svengreb.de)
+
+  dracula, from Dracula (https://github.com/dracula/dracula-theme)
+    Copyright (c) 2023 Dracula Theme
+
+  catppuccin, from Catppuccin (https://github.com/catppuccin/palette)
+    Copyright (c) 2021 Catppuccin
+
+  rose pine and rose pine dawn, from Rosé Pine (https://github.com/rose-pine/palette)
+    Copyright (c) mvllow
+
+  iceberg light, from Iceberg (https://github.com/cocopon/iceberg.vim)
+    Copyright (c) 2014 cocopon <cocopon@me.com>
+
+Themes added later
+------------------
+
+Each entry names the theme, the commit permalink its colors were taken from,
+and the source's license with its exact copyright line. A palette contributed
+by its own author is licensed under GPL-3.0-only like the rest of the project.
+
+  camping, slambook, stealth, blueberry dark, blueberry light, botanical,
+  breeze, arch, darling, hedge, honey, matcha moccha, froyo, mint, tiramisu
+    Monkeytype; its source names no external origin.
+    https://github.com/monkeytypegame/monkeytype/blob/374121eb754a52690b9ebb2814e5fe736ae5e2cc/frontend/src/ts/constants/themes.ts
+    License: GPL-3.0 (see Monkeytype above).
+
+  iceberg dark
+    Monkeytype, same permalink and license as above; colors from Iceberg
+    (https://github.com/cocopon/iceberg.vim), MIT License:
+    Copyright (c) 2014 cocopon <cocopon@me.com>
+
+The MIT permission notice is reproduced at the end of this file.
+
+
+Bundled software
+================
+
+The packaged extension (background.js and content-scripts/x.js) contains code
+from these packages, all under the MIT License:
+
+  wxt 0.21.5 (entrypoint and content-script runtime helpers),
+  @wxt-dev/browser 0.3.9 and @wxt-dev/storage 1.4.0
+    https://github.com/wxt-dev/wxt
+    Copyright (c) 2023 Aaron
+
+  dequal 2.0.3 (dequal/lite, bundled inside @wxt-dev/storage)
+    https://github.com/lukeed/dequal
+    Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
+
+  superlock 1.4.14 (a dependency of @wxt-dev/storage)
+    https://github.com/microlinkhq/superlock
+    Copyright © 2022 Microlink <hello@microlink.io> (microlink.io)
+
+Build and test tools (Vite, Biome, Vitest, Playwright, TypeScript) are not
+part of the packaged extension.
+
+
+MIT License
+===========
+
+The license file of every MIT-licensed project named above carries the
+following permission notice, word for word, after its copyright line:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

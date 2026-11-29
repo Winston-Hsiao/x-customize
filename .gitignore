@@ -1,0 +1,12 @@
+node_modules
+.output
+.wxt
+.env*
+*.log
+.DS_Store
+coverage
+playwright-report
+test-results
+tests/e2e/.auth
+web-ext.config.ts
+stats.html

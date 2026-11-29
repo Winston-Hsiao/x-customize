@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # Dependencies are exact-pinned (.npmrc save-exact) and actions SHA-pinned, so nothing moves
+  # without these weekly, grouped PRs. The cooldown skips releases younger than a week.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      npm-dependencies:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

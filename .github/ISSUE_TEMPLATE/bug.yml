@@ -1,0 +1,61 @@
+name: Bug report
+description: Something on x.com is not themed, looks wrong, or the picker misbehaves.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. X changes its web app often, so the page, theme and a
+        screenshot help most.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open https://x.com/...
+        2. Choose the theme ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The x.com URL or the kind of page (home, profile, post, messages, settings).
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme and settings
+      description: Theme name (or share code for a custom theme), light/dark mode, font, text size.
+    validations:
+      required: true
+  - type: dropdown
+    id: login
+    attributes:
+      label: Logged in to x.com?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: x-customize version (chrome://extensions) and Chrome version (chrome://version).
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. A screenshot with the extension disabled helps too.

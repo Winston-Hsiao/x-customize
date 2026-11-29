@@ -1,0 +1,349 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/*
+ * Maps X's own design tokens (--x-*) onto x-customize's small role set (--xc-*).
+ *
+ * Declared in the manifest, so Chrome injects it before any page script runs. Every rule is
+ * gated on html[data-xc], which the content script sets (and clears when disabled); until
+ * then x.com is untouched. The --xc-* values themselves come from a <style> the content
+ * script writes, which is what hover preview rewrites.
+ *
+ * Specificity: X declares its tokens on `:root[data-theme=...]` (0,2,0), on bare
+ * `[data-theme=...]` / `.dark-theme` / `.light-theme` islands, and paints the root with
+ * `:root:not([data-theme=light]):not([data-theme=dark])` (0,3,0). `html:root:root[data-xc]`
+ * is (0,3,1) and wins regardless of stylesheet order.
+ */
+
+html:root:root[data-xc],
+html:root:root[data-xc] :is([data-theme], .dark-theme, .light-theme) {
+  /* xc:tokens:start */
+  /* src/engine/shadow.ts copies every declaration up to xc:tokens:end into open shadow roots. */
+  color-scheme: var(--xc-scheme);
+
+  /* Grounds */
+  --x-bg-primary: var(--xc-page);
+  --x-bg-secondary: var(--xc-surface);
+  --x-bg-tertiary: color-mix(in oklab, var(--xc-text) 7%, var(--xc-surface));
+  --x-bg-quaternary: var(--xc-hover);
+  --x-bg-sheets: var(--xc-elevated);
+  --x-bg-modal: var(--xc-elevated);
+  --x-bg-inputs: color-mix(in oklab, var(--xc-text) 7%, transparent);
+  --x-bg-destructive: color-mix(in oklab, var(--xc-danger) 14%, var(--xc-page));
+  --x-bg-success: color-mix(in oklab, var(--xc-repost) 14%, var(--xc-page));
+  --x-bg-info: color-mix(in oklab, var(--xc-accent) 14%, var(--xc-page));
+  --x-bg-warning: color-mix(in oklab, var(--xc-accent) 14%, var(--xc-page));
+  --x-bg-subscribe: color-mix(in oklab, var(--xc-accent) 14%, var(--xc-page));
+
+  /* Text */
+  --x-fg-primary: var(--xc-text);
+  --x-fg-secondary: var(--xc-text-2);
+  --x-fg-tertiary: color-mix(in oklab, var(--xc-text-2) 65%, var(--xc-page));
+  --x-fg-inverted: var(--xc-page);
+  --x-fg-on-brand: var(--xc-on-accent);
+  --x-fg-on-color: var(--xc-on-danger);
+  --x-fg-brand: var(--xc-link);
+  --x-fg-destructive: var(--xc-danger);
+  --x-fg-success: var(--xc-success);
+  --x-fg-warning: var(--xc-link);
+  --x-fg-subscribe: var(--xc-link);
+  --x-brand-subtle: color-mix(in oklab, var(--xc-accent) 12%, var(--xc-page));
+  --x-brand-wash: color-mix(in oklab, var(--xc-accent) 58%, transparent);
+
+  /* Lines and focus */
+  --x-border-normal: var(--xc-border);
+  --x-border-divider: var(--xc-border);
+  --x-border-hover: color-mix(in oklab, var(--xc-text) 22%, transparent);
+  --x-border-active: color-mix(in oklab, var(--xc-text) 32%, transparent);
+  --x-border-media: color-mix(in oklab, var(--xc-text) 8%, transparent);
+  --x-border-elevated: color-mix(in oklab, var(--xc-text) 14%, transparent);
+  --x-border-destructive: var(--xc-danger);
+  --x-border-destructive-light: color-mix(in oklab, var(--xc-danger) 35%, var(--xc-page));
+  --x-ring: var(--xc-focus);
+
+  /* Buttons: primary is the inverted pairing (text-colored fill, page-colored label) */
+  --x-btn-primary: var(--xc-text);
+  --x-btn-primary-hover: color-mix(in oklab, var(--xc-text) 88%, var(--xc-page));
+  --x-btn-primary-pressed: color-mix(in oklab, var(--xc-text) 76%, var(--xc-page));
+  --x-btn-inverted: var(--xc-page);
+  --x-btn-inverted-hover: color-mix(in oklab, var(--xc-text) 6%, var(--xc-page));
+  --x-btn-inverted-pressed: color-mix(in oklab, var(--xc-text) 12%, var(--xc-page));
+  --x-btn-secondary: color-mix(in oklab, var(--xc-text) 9%, var(--xc-page));
+  --x-btn-secondary-hover: color-mix(in oklab, var(--xc-text) 14%, var(--xc-page));
+  --x-btn-secondary-pressed: color-mix(in oklab, var(--xc-text) 19%, var(--xc-page));
+  --x-btn-tertiary: color-mix(in oklab, var(--xc-text) 10%, transparent);
+  --x-btn-tertiary-hover: color-mix(in oklab, var(--xc-text) 15%, transparent);
+  --x-btn-tertiary-pressed: color-mix(in oklab, var(--xc-text) 20%, transparent);
+  --x-btn-tertiary-opaque: color-mix(in oklab, var(--xc-text) 10%, var(--xc-page));
+  --x-btn-tertiary-opaque-hover: color-mix(in oklab, var(--xc-text) 15%, var(--xc-page));
+  --x-btn-tertiary-opaque-pressed: color-mix(in oklab, var(--xc-text) 20%, var(--xc-page));
+  --x-btn-ghost-hover: var(--xc-hover);
+  --x-btn-ghost-pressed: color-mix(in oklab, var(--xc-text) 15%, transparent);
+  --x-btn-brand: var(--xc-accent-fill);
+  --x-btn-brand-hover: color-mix(in oklab, var(--xc-accent-fill) 88%, var(--xc-text));
+  --x-btn-brand-pressed: color-mix(in oklab, var(--xc-accent-fill) 76%, var(--xc-text));
+  --x-btn-destructive: var(--xc-danger);
+  --x-btn-destructive-hover: color-mix(in oklab, var(--xc-danger) 88%, var(--xc-text));
+  --x-btn-destructive-pressed: var(--xc-danger-strong);
+
+  /* Hover, overlays, chrome */
+  --x-hover-subtle: var(--xc-hover);
+  --x-hover-faint: color-mix(in oklab, var(--xc-text) 4%, transparent);
+  --x-overlay-normal: color-mix(in oklab, var(--xc-page) 60%, transparent);
+  --x-overlay-strong: color-mix(in oklab, var(--xc-page) 85%, transparent);
+  --x-toast-bg: color-mix(in oklab, var(--xc-elevated) 92%, transparent);
+  --x-skeleton-shimmer: color-mix(in oklab, var(--xc-text) 6%, transparent);
+  --x-tooltip-bg: var(--xc-text);
+  --x-tooltip-fg: var(--xc-page);
+  --x-segmented-control-thumb: color-mix(in oklab, var(--xc-text) 12%, var(--xc-page));
+
+  /* Palette steps X reads directly: accent, like, repost, danger */
+  --x-blue-500: var(--xc-accent);
+  --x-magenta-500: var(--xc-like);
+  --x-green-500: var(--xc-repost);
+  --x-red-500: var(--xc-danger);
+
+  /*
+   * The rest of X's palette, in the same terms: black and white are the dark and light ends of
+   * the theme, so a pair like `bg-black text-white` stays a pair (dark ground, light ink) in any
+   * theme, and the neutral ramp runs between the two ends. Color families are tints of the role
+   * that stands for them: below step 500 toward the page, above it toward the text.
+   */
+  --x-black: var(--xc-dark-end);
+  --x-white: var(--xc-light-end);
+  --x-black-00: transparent;
+  --x-black-01: color-mix(in oklab, var(--xc-dark-end) 1%, transparent);
+  --x-black-02: color-mix(in oklab, var(--xc-dark-end) 2%, transparent);
+  --x-black-03: color-mix(in oklab, var(--xc-dark-end) 3%, transparent);
+  --x-black-04: color-mix(in oklab, var(--xc-dark-end) 4%, transparent);
+  --x-black-05: color-mix(in oklab, var(--xc-dark-end) 5%, transparent);
+  --x-black-06: color-mix(in oklab, var(--xc-dark-end) 6%, transparent);
+  --x-black-07: color-mix(in oklab, var(--xc-dark-end) 7%, transparent);
+  --x-black-08: color-mix(in oklab, var(--xc-dark-end) 8%, transparent);
+  --x-black-09: color-mix(in oklab, var(--xc-dark-end) 9%, transparent);
+  --x-black-10: color-mix(in oklab, var(--xc-dark-end) 10%, transparent);
+  --x-black-15: color-mix(in oklab, var(--xc-dark-end) 15%, transparent);
+  --x-black-20: color-mix(in oklab, var(--xc-dark-end) 20%, transparent);
+  --x-black-30: color-mix(in oklab, var(--xc-dark-end) 30%, transparent);
+  --x-black-40: color-mix(in oklab, var(--xc-dark-end) 40%, transparent);
+  --x-black-50: color-mix(in oklab, var(--xc-dark-end) 50%, transparent);
+  --x-black-60: color-mix(in oklab, var(--xc-dark-end) 60%, transparent);
+  --x-black-70: color-mix(in oklab, var(--xc-dark-end) 70%, transparent);
+  --x-black-80: color-mix(in oklab, var(--xc-dark-end) 80%, transparent);
+  --x-black-85: color-mix(in oklab, var(--xc-dark-end) 85%, transparent);
+  --x-black-90: color-mix(in oklab, var(--xc-dark-end) 90%, transparent);
+  --x-black-95: color-mix(in oklab, var(--xc-dark-end) 95%, transparent);
+  --x-white-00: transparent;
+  --x-white-01: color-mix(in oklab, var(--xc-light-end) 1%, transparent);
+  --x-white-02: color-mix(in oklab, var(--xc-light-end) 2%, transparent);
+  --x-white-03: color-mix(in oklab, var(--xc-light-end) 3%, transparent);
+  --x-white-04: color-mix(in oklab, var(--xc-light-end) 4%, transparent);
+  --x-white-05: color-mix(in oklab, var(--xc-light-end) 5%, transparent);
+  --x-white-06: color-mix(in oklab, var(--xc-light-end) 6%, transparent);
+  --x-white-07: color-mix(in oklab, var(--xc-light-end) 7%, transparent);
+  --x-white-08: color-mix(in oklab, var(--xc-light-end) 8%, transparent);
+  --x-white-09: color-mix(in oklab, var(--xc-light-end) 9%, transparent);
+  --x-white-10: color-mix(in oklab, var(--xc-light-end) 10%, transparent);
+  --x-white-15: color-mix(in oklab, var(--xc-light-end) 15%, transparent);
+  --x-white-20: color-mix(in oklab, var(--xc-light-end) 20%, transparent);
+  --x-white-30: color-mix(in oklab, var(--xc-light-end) 30%, transparent);
+  --x-white-40: color-mix(in oklab, var(--xc-light-end) 40%, transparent);
+  --x-white-50: color-mix(in oklab, var(--xc-light-end) 50%, transparent);
+  --x-white-60: color-mix(in oklab, var(--xc-light-end) 60%, transparent);
+  --x-white-70: color-mix(in oklab, var(--xc-light-end) 70%, transparent);
+  --x-white-80: color-mix(in oklab, var(--xc-light-end) 80%, transparent);
+  --x-white-85: color-mix(in oklab, var(--xc-light-end) 85%, transparent);
+  --x-white-90: color-mix(in oklab, var(--xc-light-end) 90%, transparent);
+  --x-white-95: color-mix(in oklab, var(--xc-light-end) 95%, transparent);
+  --x-neutral-000: color-mix(in oklab, var(--xc-dark-end) 5%, var(--xc-light-end));
+  --x-neutral-050: color-mix(in oklab, var(--xc-dark-end) 8%, var(--xc-light-end));
+  --x-neutral-100: color-mix(in oklab, var(--xc-dark-end) 15%, var(--xc-light-end));
+  --x-neutral-200: color-mix(in oklab, var(--xc-dark-end) 20%, var(--xc-light-end));
+  --x-neutral-300: color-mix(in oklab, var(--xc-dark-end) 30%, var(--xc-light-end));
+  --x-neutral-400: color-mix(in oklab, var(--xc-dark-end) 40%, var(--xc-light-end));
+  --x-neutral-500: color-mix(in oklab, var(--xc-dark-end) 50%, var(--xc-light-end));
+  --x-neutral-600: color-mix(in oklab, var(--xc-dark-end) 60%, var(--xc-light-end));
+  --x-neutral-700: color-mix(in oklab, var(--xc-dark-end) 70%, var(--xc-light-end));
+  --x-neutral-800: color-mix(in oklab, var(--xc-dark-end) 80%, var(--xc-light-end));
+  --x-neutral-900: color-mix(in oklab, var(--xc-dark-end) 85%, var(--xc-light-end));
+  --x-neutral-1000: color-mix(in oklab, var(--xc-dark-end) 92%, var(--xc-light-end));
+  --x-neutral-1100: color-mix(in oklab, var(--xc-dark-end) 95%, var(--xc-light-end));
+  --x-blue-000: color-mix(in oklab, var(--xc-accent) 10%, var(--xc-page));
+  --x-blue-050: color-mix(in oklab, var(--xc-accent) 14%, var(--xc-page));
+  --x-blue-100: color-mix(in oklab, var(--xc-accent) 28%, var(--xc-page));
+  --x-blue-200: color-mix(in oklab, var(--xc-accent) 42%, var(--xc-page));
+  --x-blue-300: color-mix(in oklab, var(--xc-accent) 58%, var(--xc-page));
+  --x-blue-400: color-mix(in oklab, var(--xc-accent) 78%, var(--xc-page));
+  --x-blue-600: color-mix(in oklab, var(--xc-accent) 85%, var(--xc-text));
+  --x-blue-700: color-mix(in oklab, var(--xc-accent) 65%, var(--xc-text));
+  --x-blue-800: color-mix(in oklab, var(--xc-accent) 45%, var(--xc-text));
+  --x-blue-900: color-mix(in oklab, var(--xc-accent) 28%, var(--xc-text));
+  --x-blue-1000: color-mix(in oklab, var(--xc-accent) 18%, var(--xc-text));
+  --x-blue-1100: color-mix(in oklab, var(--xc-accent) 10%, var(--xc-text));
+  --x-red-000: color-mix(in oklab, var(--xc-danger) 10%, var(--xc-page));
+  --x-red-050: color-mix(in oklab, var(--xc-danger) 14%, var(--xc-page));
+  --x-red-100: color-mix(in oklab, var(--xc-danger) 28%, var(--xc-page));
+  --x-red-200: color-mix(in oklab, var(--xc-danger) 42%, var(--xc-page));
+  --x-red-300: color-mix(in oklab, var(--xc-danger) 58%, var(--xc-page));
+  --x-red-400: color-mix(in oklab, var(--xc-danger) 78%, var(--xc-page));
+  --x-red-600: color-mix(in oklab, var(--xc-danger) 85%, var(--xc-text));
+  --x-red-700: color-mix(in oklab, var(--xc-danger) 65%, var(--xc-text));
+  --x-red-800: color-mix(in oklab, var(--xc-danger) 45%, var(--xc-text));
+  --x-red-900: color-mix(in oklab, var(--xc-danger) 28%, var(--xc-text));
+  --x-red-1000: color-mix(in oklab, var(--xc-danger) 18%, var(--xc-text));
+  --x-red-1100: color-mix(in oklab, var(--xc-danger) 10%, var(--xc-text));
+  --x-green-000: color-mix(in oklab, var(--xc-repost) 10%, var(--xc-page));
+  --x-green-050: color-mix(in oklab, var(--xc-repost) 14%, var(--xc-page));
+  --x-green-100: color-mix(in oklab, var(--xc-repost) 28%, var(--xc-page));
+  --x-green-200: color-mix(in oklab, var(--xc-repost) 42%, var(--xc-page));
+  --x-green-300: color-mix(in oklab, var(--xc-repost) 58%, var(--xc-page));
+  --x-green-400: color-mix(in oklab, var(--xc-repost) 78%, var(--xc-page));
+  --x-green-600: color-mix(in oklab, var(--xc-repost) 85%, var(--xc-text));
+  --x-green-700: color-mix(in oklab, var(--xc-repost) 65%, var(--xc-text));
+  --x-green-800: color-mix(in oklab, var(--xc-repost) 45%, var(--xc-text));
+  --x-green-900: color-mix(in oklab, var(--xc-repost) 28%, var(--xc-text));
+  --x-green-1000: color-mix(in oklab, var(--xc-repost) 18%, var(--xc-text));
+  --x-green-1100: color-mix(in oklab, var(--xc-repost) 10%, var(--xc-text));
+  --x-magenta-000: color-mix(in oklab, var(--xc-like) 10%, var(--xc-page));
+  --x-magenta-050: color-mix(in oklab, var(--xc-like) 14%, var(--xc-page));
+  --x-magenta-100: color-mix(in oklab, var(--xc-like) 28%, var(--xc-page));
+  --x-magenta-200: color-mix(in oklab, var(--xc-like) 42%, var(--xc-page));
+  --x-magenta-300: color-mix(in oklab, var(--xc-like) 58%, var(--xc-page));
+  --x-magenta-400: color-mix(in oklab, var(--xc-like) 78%, var(--xc-page));
+  --x-magenta-600: color-mix(in oklab, var(--xc-like) 85%, var(--xc-text));
+  --x-magenta-700: color-mix(in oklab, var(--xc-like) 65%, var(--xc-text));
+  --x-magenta-800: color-mix(in oklab, var(--xc-like) 45%, var(--xc-text));
+  --x-magenta-900: color-mix(in oklab, var(--xc-like) 28%, var(--xc-text));
+  --x-magenta-1000: color-mix(in oklab, var(--xc-like) 18%, var(--xc-text));
+  --x-magenta-1100: color-mix(in oklab, var(--xc-like) 10%, var(--xc-text));
+
+  /* Alpha ramps (skeletons, card borders, pills) follow the text and page colors */
+  --x-fg-alpha-00: transparent;
+  --x-fg-alpha-01: color-mix(in oklab, var(--xc-text) 1%, transparent);
+  --x-fg-alpha-02: color-mix(in oklab, var(--xc-text) 2%, transparent);
+  --x-fg-alpha-03: color-mix(in oklab, var(--xc-text) 3%, transparent);
+  --x-fg-alpha-04: color-mix(in oklab, var(--xc-text) 4%, transparent);
+  --x-fg-alpha-05: color-mix(in oklab, var(--xc-text) 5%, transparent);
+  --x-fg-alpha-06: color-mix(in oklab, var(--xc-text) 6%, transparent);
+  --x-fg-alpha-07: color-mix(in oklab, var(--xc-text) 7%, transparent);
+  --x-fg-alpha-08: color-mix(in oklab, var(--xc-text) 8%, transparent);
+  --x-fg-alpha-09: color-mix(in oklab, var(--xc-text) 9%, transparent);
+  --x-fg-alpha-10: color-mix(in oklab, var(--xc-text) 10%, transparent);
+  --x-fg-alpha-15: color-mix(in oklab, var(--xc-text) 15%, transparent);
+  --x-fg-alpha-20: color-mix(in oklab, var(--xc-text) 20%, transparent);
+  --x-fg-alpha-30: color-mix(in oklab, var(--xc-text) 30%, transparent);
+  --x-fg-alpha-40: color-mix(in oklab, var(--xc-text) 40%, transparent);
+  --x-fg-alpha-50: color-mix(in oklab, var(--xc-text) 50%, transparent);
+  --x-fg-alpha-60: color-mix(in oklab, var(--xc-text) 60%, transparent);
+  --x-fg-alpha-70: color-mix(in oklab, var(--xc-text) 70%, transparent);
+  --x-fg-alpha-80: color-mix(in oklab, var(--xc-text) 80%, transparent);
+  --x-fg-alpha-85: color-mix(in oklab, var(--xc-text) 85%, transparent);
+  --x-fg-alpha-90: color-mix(in oklab, var(--xc-text) 90%, transparent);
+  --x-fg-alpha-95: color-mix(in oklab, var(--xc-text) 95%, transparent);
+  --x-fg-alpha-100: var(--xc-text);
+  --x-bg-alpha-00: transparent;
+  --x-bg-alpha-01: color-mix(in oklab, var(--xc-page) 1%, transparent);
+  --x-bg-alpha-02: color-mix(in oklab, var(--xc-page) 2%, transparent);
+  --x-bg-alpha-03: color-mix(in oklab, var(--xc-page) 3%, transparent);
+  --x-bg-alpha-04: color-mix(in oklab, var(--xc-page) 4%, transparent);
+  --x-bg-alpha-05: color-mix(in oklab, var(--xc-page) 5%, transparent);
+  --x-bg-alpha-06: color-mix(in oklab, var(--xc-page) 6%, transparent);
+  --x-bg-alpha-07: color-mix(in oklab, var(--xc-page) 7%, transparent);
+  --x-bg-alpha-08: color-mix(in oklab, var(--xc-page) 8%, transparent);
+  --x-bg-alpha-09: color-mix(in oklab, var(--xc-page) 9%, transparent);
+  --x-bg-alpha-10: color-mix(in oklab, var(--xc-page) 10%, transparent);
+  --x-bg-alpha-15: color-mix(in oklab, var(--xc-page) 15%, transparent);
+  --x-bg-alpha-20: color-mix(in oklab, var(--xc-page) 20%, transparent);
+  --x-bg-alpha-30: color-mix(in oklab, var(--xc-page) 30%, transparent);
+  --x-bg-alpha-40: color-mix(in oklab, var(--xc-page) 40%, transparent);
+  --x-bg-alpha-50: color-mix(in oklab, var(--xc-page) 50%, transparent);
+  --x-bg-alpha-60: color-mix(in oklab, var(--xc-page) 60%, transparent);
+  --x-bg-alpha-70: color-mix(in oklab, var(--xc-page) 70%, transparent);
+  --x-bg-alpha-80: color-mix(in oklab, var(--xc-page) 80%, transparent);
+  --x-bg-alpha-85: color-mix(in oklab, var(--xc-page) 85%, transparent);
+  --x-bg-alpha-90: color-mix(in oklab, var(--xc-page) 90%, transparent);
+  --x-bg-alpha-95: color-mix(in oklab, var(--xc-page) 95%, transparent);
+  --x-bg-alpha-100: var(--xc-page);
+  /* xc:tokens:end */
+}
+
+/*
+ * Selected text takes the accent as its ground and the label color the theme already pairs with
+ * it (the same pairing as buttons, held to 4.5:1). Setting `color` as well keeps the selection
+ * legible whatever color the selected text had.
+ */
+html:root[data-xc] ::selection {
+  background: var(--xc-accent-fill);
+  color: var(--xc-on-accent);
+}
+
+/*
+ * X's high-contrast setting (html[data-high-contrast=true]) strengthens exactly these three
+ * tokens natively; the mapping above would otherwise flatten it. Secondary text goes to its
+ * 7:1 form, tertiary text up to the 4.5:1 secondary ink, and borders to a 3:1 line. (0,4,1)
+ * and (0,5,1) beat the base root and island rules.
+ */
+html:root:root[data-xc][data-high-contrast="true"],
+html:root:root[data-xc][data-high-contrast="true"] :is([data-theme], .dark-theme, .light-theme) {
+  --x-fg-secondary: var(--xc-text-2-strong);
+  --x-fg-tertiary: var(--xc-text-2);
+  --x-border-normal: var(--xc-border-strong);
+  --x-border-divider: var(--xc-border-strong);
+}
+
+/*
+ * Toasts ("Added to your Bookmarks") draw on X's dark glass (--x-toast-bg) and label it with
+ * text-on-color, the white meant for colored fills. Here that token is the label of the danger
+ * fill and can be dark, so inside a toast it takes the body text, which the theme holds to 4.5:1
+ * on the raised surface the toast uses. Keyed on the token in X's own utility class.
+ */
+html:root[data-xc] [class*="var(--x-toast-bg)"] {
+  --x-fg-on-color: var(--xc-text);
+}
+
+/*
+ * Logged-out landing page: the username form's submit button is gray while empty and
+ * black/white once filled, both hard-coded palette steps. Keyed on the form's action and the
+ * username field, the only stable hooks it has.
+ */
+html:root[data-xc]
+  form[action="/i/jf/onboarding/web"]:has(input[name="username"])
+  button[type="submit"] {
+  background-color: var(--x-btn-secondary);
+  color: var(--xc-text-2);
+}
+
+html:root[data-xc]
+  form[action="/i/jf/onboarding/web"]:has(input[name="username"]:not(:placeholder-shown))
+  button[type="submit"] {
+  background-color: var(--xc-text);
+  color: var(--xc-page);
+}
+
+/*
+ * X paints the root itself (a critical inline `:root{background-color:#000}` that wins over
+ * <body>). Where the page is shorter than the window, for example the logged-in shell, that
+ * band showed X's color under our theme. The canvas takes the root's background.
+ */
+html:root:root[data-xc] {
+  background-color: var(--xc-page);
+  caret-color: var(--xc-focus);
+  accent-color: var(--xc-accent);
+}
+
+/*
+ * Font: only when the user picked one (data-xc-font). X hard-codes TwitterChirp on body,
+ * [lang] and .font-chirp, and reads --x-font-sans in .font-article. Japanese text keeps X's own
+ * Japanese stack: every override skips :lang(ja), and --x-font-sans is unset inside it so
+ * .font-article falls back to the inherited Japanese family.
+ */
+html:root[data-xc-font]:not(:lang(ja)) {
+  --x-font-sans: var(--xc-font);
+}
+
+html:root[data-xc-font] :lang(ja) {
+  --x-font-sans: initial;
+}
+
+html:root[data-xc-font]
+  :is(body, [lang], .font-chirp, .font-article, input, textarea, button, select):not(:lang(ja)) {
+  font-family: var(--xc-font);
+}

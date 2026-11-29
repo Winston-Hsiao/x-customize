@@ -1,0 +1,44 @@
+{
+  "name": "x-customize",
+  "description": "Color themes for x.com, with a live-preview picker, favorites, random and custom themes.",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "Winston Hsiao",
+  "homepage": "https://github.com/Winston-Hsiao/x-customize#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Winston-Hsiao/x-customize.git"
+  },
+  "bugs": "https://github.com/Winston-Hsiao/x-customize/issues",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "build:e2e": "wxt build --mode e2e",
+    "e2e": "pnpm build:e2e && playwright test",
+    "theme": "node scripts/theme-entry.mjs",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "1.65.1",
+    "@types/chrome": "0.3.9",
+    "@types/node": "26.6.11",
+    "fast-check": "4.11.0",
+    "happy-dom": "21.0.4",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wxt": "0.21.5"
+  }
+}

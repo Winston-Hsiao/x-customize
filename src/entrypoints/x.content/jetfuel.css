@@ -1,0 +1,155 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/*
+ * Jetfuel: X's server-driven UI (login, signup, onboarding, checkout and logged-in promo cards).
+ * Its colors are atomic classes injected at runtime into <style jf-mods>:
+ *   .jetfuel-style-root .j<murmur3(utility) base36><modifier>{...}
+ * modifier 0 = base, 11 = dark:, 12 = light:, 13 = dim:, 2 = focus, 6 = invalid, 33-35 = theme:hover.
+ * X's rules are (0,2,0) base, (0,3,0) per theme, (0,4,0) focus/invalid; every selector below is
+ * at least (0,4,1). Each override also resets the matching --jf-*-color, which jetfuel's
+ * component rules (.jf-float-label, .jf-float-error, ...) read from the element.
+ * The atoms multiply X's opacity utilities (--jtxo/--jbgo/--jbo, default 1), kept here.
+ */
+
+html[data-xc] .jetfuel-style-root {
+  --xc-jf-ground: var(--xc-page);
+}
+html[data-xc] [data-slot="xds-modal-surface"] .jetfuel-style-root {
+  --xc-jf-ground: var(--xc-elevated);
+}
+
+/* Foreground: dark:text-white, dark:text-slate-50, light:text-black, light:text-slate-900,
+   dim:text-gray-100 */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  :is(.j-4t3tug11, .jdi40f11),
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  :is(.j-53n1bs12, .jtbt6ie12),
+:is(html[data-xc][data-theme="dim"], html[data-xc] [data-theme="dim"])
+  .jetfuel-style-root
+  .j-g04ith13 {
+  --jf-text-color: color-mix(in oklab, var(--xc-text) calc(var(--jtxo) * 100%), transparent);
+  color: var(--jf-text-color);
+}
+
+/* Text on an inverted (primary) button: dark:text-black, light:text-white */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  .j-53n1bs11,
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  .j-4t3tug12 {
+  --jf-text-color: color-mix(in oklab, var(--xc-page) calc(var(--jtxo) * 100%), transparent);
+  color: var(--jf-text-color);
+}
+
+/* Secondary text: dark:text-neutral-500, light:text-gray-600, dim:text-gray-400, and the
+   scheme-less text-gray, text-zinc-500, text-stone-500, text-neutral-500, text-neutral-600 */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  :is(.j-tibd4011, .j-gpyv4g11),
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  .j-i8m9eh12,
+:is(html[data-xc][data-theme="dim"], html[data-xc] [data-theme="dim"])
+  .jetfuel-style-root
+  .jgdjlwj13,
+html[data-xc] .jetfuel-style-root :is(.j-2vsp8w0, .j-ipy2w60, .j-tboqzj0, .j-tibd400, .j-gpyv4g0) {
+  --jf-text-color: color-mix(in oklab, var(--xc-text-2) calc(var(--jtxo) * 100%), transparent);
+  color: var(--jf-text-color);
+}
+
+/* Links and accents: text-sky-500 in any scheme */
+html[data-xc] .jetfuel-style-root :is(.j-nnnf550, .j-nnnf5511, .j-nnnf5512, .j-nnnf5513) {
+  --jf-text-color: color-mix(in oklab, var(--xc-link) calc(var(--jtxo) * 100%), transparent);
+  color: var(--jf-text-color);
+}
+
+/* Ground: dark:bg-black, dark:bg-x-bg-dark, light:bg-white, light:bg-x-bg-light, dim:bg-x-bg-dim */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  :is(.j-e9iyso11, .j-vdda9x11),
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  :is(.j-yc57ou12, .j-fh4oj112),
+:is(html[data-xc][data-theme="dim"], html[data-xc] [data-theme="dim"])
+  .jetfuel-style-root
+  .j-lm1kid13,
+html[data-xc] .jetfuel-style-root .j-e9iyso0 {
+  --jf-bg-color: color-mix(in oklab, var(--xc-jf-ground) calc(var(--jbgo) * 100%), transparent);
+  background-color: var(--jf-bg-color);
+}
+
+/* Inverted (primary button) fill: dark:bg-slate-50, light:bg-black */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  .jn6bdci11,
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  .j-e9iyso12 {
+  --jf-bg-color: color-mix(in oklab, var(--xc-text) calc(var(--jbgo) * 100%), transparent);
+  background-color: var(--jf-bg-color);
+}
+
+/* Muted fill (disabled button, chips): bg-neutral-800, light:bg-neutral-300 */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  .jllpup911,
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  .jvbtivl12,
+:is(html[data-xc][data-theme="dim"], html[data-xc] [data-theme="dim"])
+  .jetfuel-style-root
+  .jllpup913,
+html[data-xc] .jetfuel-style-root .jllpup90 {
+  --jf-bg-color: color-mix(in oklab, var(--xc-text) 9%, var(--xc-jf-ground));
+  background-color: var(--jf-bg-color);
+}
+
+/* Callout: bg-indigo-950 in any scheme */
+html[data-xc] .jetfuel-style-root :is(.j-j6ij7u0, .j-j6ij7u11, .j-j6ij7u12, .j-j6ij7u13) {
+  --jf-bg-color: color-mix(in oklab, var(--xc-accent) 16%, var(--xc-jf-ground));
+  background-color: var(--jf-bg-color);
+}
+
+/* Rules and outlines: dark:bg-zinc-700, light:bg-zinc-300, dark:border-zinc-700,
+   light:border-gray-300 */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  .ji3ksbw11,
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  .jr4597012 {
+  --jf-bg-color: var(--xc-border);
+  background-color: var(--jf-bg-color);
+}
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  .j-w8elgx11,
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  .jspqp9z12 {
+  --jf-border-color: var(--xc-border);
+  border-color: var(--jf-border-color);
+}
+
+/* Hover: dark:hover:bg-gray-800, light:hover:bg-gray-300 */
+:is(html[data-xc][data-theme="dark"], html[data-xc] [data-theme="dark"])
+  .jetfuel-style-root
+  .j-2hi02m33:hover,
+:is(html[data-xc][data-theme="light"], html[data-xc] [data-theme="light"])
+  .jetfuel-style-root
+  .j1qwqeq34:hover {
+  --jf-bg-color: var(--xc-hover);
+  background-color: var(--jf-bg-color);
+}
+
+/* Field focus (focus:border-sky-500) and error (invalid:border-red-500) */
+html[data-xc] .jetfuel-style-root :is(.j-40lbxk0.jd5kgwz2:focus-within, .jd5kgwz2:focus) {
+  --jf-border-color: var(--xc-focus);
+  border-color: var(--jf-border-color);
+}
+html[data-xc] .jetfuel-style-root :is(.j-40lbxk0.jbtqe1h6[data-error], .jbtqe1h6:invalid) {
+  --jf-border-color: var(--xc-danger);
+  border-color: var(--jf-border-color);
+}

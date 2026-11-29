@@ -1,0 +1,16 @@
+name: Other question
+description: Privacy, conduct, licensing or anything else that is not a bug or a theme request.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. For a security vulnerability or anything you would rather not
+        discuss in public, use **Security → Report a vulnerability** on the repository page
+        instead (see SECURITY.md).
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question or report
+    validations:
+      required: true

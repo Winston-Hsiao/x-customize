@@ -1,0 +1,52 @@
+name: Theme request
+description: Suggest a palette to bundle as a built-in theme.
+labels: [theme]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Built-in themes need a published palette with a license that allows reuse. For a
+        palette just for you, create a custom theme in the picker and share its code instead.
+  - type: input
+    id: name
+    attributes:
+      label: Theme name
+      placeholder: gruvbox dark
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source and license
+      description: Where the palette is published and under which license, e.g. a Monkeytype theme (GPL-3.0) or an MIT-licensed color scheme.
+      placeholder: https://github.com/... (MIT)
+    validations:
+      required: true
+  - type: textarea
+    id: colors
+    attributes:
+      label: Colors
+      description: Eight hex colors, one per token. A custom-theme share code works too.
+      value: |
+        bg (page background):
+        main (accent: buttons, active tab, links):
+        caret (focus ring and text caret):
+        sub (secondary text: handles, timestamps, counts):
+        subAlt (raised surface: cards, search field, inputs):
+        text (primary text):
+        error (like heart, destructive actions):
+        errorExtra (pressed destructive actions):
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this theme
+      description: Optional. Anything that makes it a good fit for x.com.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The theme is not already built in.
+          required: true

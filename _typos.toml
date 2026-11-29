@@ -1,0 +1,7 @@
+# Spelling guard (crate-ci/typos), run in CI: catches misspellings and holds the repo to
+# American English (color, favorite, license). Third-party license texts stay verbatim.
+[default]
+locale = "en-us"
+
+[files]
+extend-exclude = ["LICENSE", "NOTICE"]

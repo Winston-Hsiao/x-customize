@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="x-customize">
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="#282a36"/>
+  <circle cx="64" cy="64" r="36" fill="#bd93f9"/>
+  <path d="M64 28a36 36 0 0 1 0 72z" fill="#f8f8f2"/>
+  <circle cx="64" cy="64" r="15" fill="#282a36"/>
+  <circle cx="64" cy="64" r="8" fill="#6272a4"/>
+</svg>

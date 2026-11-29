@@ -1,0 +1,11 @@
+# Groups the notes that release.yml generates (`gh release create --generate-notes`) by label.
+changelog:
+  exclude:
+    labels: [dependencies]
+  categories:
+    - title: Themes
+      labels: [theme]
+    - title: Fixes
+      labels: [bug]
+    - title: Changes
+      labels: ["*"]
