@@ -12,28 +12,28 @@ live on the page.
 
 ## Install
 
-1. Download the `.zip` from the [latest release](https://github.com/Winston-Hsiao/x-customize/releases/latest)
+**From a release** (no tools needed):
+
+1. Download the `…-chrome.zip` file from the [latest release](https://github.com/Winston-Hsiao/x-customize/releases/latest)
    and unzip it to a folder you will keep.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select that folder.
 4. On x.com, click the toolbar icon or press **Alt+Shift+X**.
 
-Needs Chrome 111+ or a Chromium browser based on it. Not on the Chrome Web Store yet.
-
-<details>
-<summary>Build from source</summary>
-
-Needs Node.js `^22.12`, `^24` or `>=26` and pnpm 10.33 (`corepack enable`, or
-`npm install -g pnpm@10.33.0` on Node 25+, which no longer ships Corepack).
+**From source**, with Node.js `^22.12`, `^24` or `>=26` and pnpm 10.33 (`corepack enable`, or
+`npm install -g pnpm@10.33.0` on Node 25+, which no longer ships Corepack):
 
 ```sh
+git clone https://github.com/Winston-Hsiao/x-customize.git
+cd x-customize
 pnpm install
 pnpm build
 ```
 
-Then load `.output/chrome-mv3` as in step 3.
+Then follow steps 2–4 above, selecting `x-customize/.output/chrome-mv3` in step 3. After
+`git pull` and `pnpm build`, click reload on the extension's card in `chrome://extensions`.
 
-</details>
+Needs Chrome 111+ or a Chromium browser based on it. Not on the Chrome Web Store yet.
 
 ## Features
 

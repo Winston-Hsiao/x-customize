@@ -61,14 +61,20 @@ jobs:
         with:
           subject-path: ${{ steps.check.outputs.zip }}
       # Publishing the Sigstore bundle as a release asset lets users verify the zip offline and
-      # lets OpenSSF Scorecard detect signed releases.
-      - name: Copy the attestation bundle next to the zip
+      # lets OpenSSF Scorecard detect signed releases. The unversioned copy gives the README a
+      # download link that never changes (releases/latest/download/x-customize-chrome.zip); it
+      # is the same bytes, so the same attestation verifies it.
+      - name: Copy the attestation bundle and a stable-named zip
         env:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
           ZIP: ${{ steps.check.outputs.zip }}
-        run: cp "$BUNDLE" "$ZIP.sigstore.json"
+        run: |
+          cp "$BUNDLE" "$ZIP.sigstore.json"
+          cp "$ZIP" .output/x-customize-chrome.zip
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZIP: ${{ steps.check.outputs.zip }}
-        run: gh release create "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sigstore.json" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        run: >-
+          gh release create "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sigstore.json"
+          .output/x-customize-chrome.zip --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
