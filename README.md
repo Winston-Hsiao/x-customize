@@ -3,45 +3,50 @@
 [![CI](https://github.com/Winston-Hsiao/x-customize/actions/workflows/ci.yml/badge.svg)](https://github.com/Winston-Hsiao/x-customize/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Winston-Hsiao/x-customize)](https://github.com/Winston-Hsiao/x-customize/releases/latest)
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Winston-Hsiao/x-customize/badge)](https://scorecard.dev/viewer/?uri=github.com/Winston-Hsiao/x-customize)
 
 A Chrome extension that re-themes all of x.com, chosen from a picker that previews each theme
 live on the page.
 
-![Typing a theme's name in the picker previews it live on an x.com profile](docs/screenshots/preview.gif)
-
-- **Live preview.** Hover or arrow through themes and the page retints; move away or press Esc
-  and the previous theme returns. Nothing is saved until you apply.
-- **Built-in themes** such as serika dark, nord, dracula, catppuccin, rose pine and iceberg
-  light. Adding one is a short pull request: see [Adding a built-in theme](CONTRIBUTING.md#adding-a-built-in-theme).
-- **Favorites and Random.** Star themes to find them again, or let the picker choose one.
-- **Custom themes** from eight colors. A readability check shows the contrast and lists every
-  color it adjusted. Share a theme as an `xc1:` code, or import one.
-- **Light and dark pairing.** Use one theme, or a light and a dark theme that follow X's
-  display setting.
-- **Type.** Swap X's font for a system sans, serif, mono or rounded face, and scale the text.
-
-![Several built-in themes applied to the same profile](docs/screenshots/themes.png)
-
-![The custom theme editor with its readability check](docs/screenshots/editor.png)
+<img src="docs/screenshots/preview.gif" width="720" alt="Typing a theme's name in the picker previews it live on an x.com profile">
 
 ## Install
 
-Not yet on the Chrome Web Store. Requires Chrome 111 or a Chromium browser based on it.
+1. Download the `.zip` from the [latest release](https://github.com/Winston-Hsiao/x-customize/releases/latest)
+   and unzip it to a folder you will keep.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and select that folder.
+4. On x.com, click the toolbar icon or press **Alt+Shift+X**.
 
-**From a release.** Download `x-customize-<version>-chrome.zip` from the latest
-[GitHub release](https://github.com/Winston-Hsiao/x-customize/releases) and extract it to a
-folder you will keep. Open `chrome://extensions`, enable **Developer mode**, click **Load
-unpacked** and select that folder.
+Needs Chrome 111+ or a Chromium browser based on it. Not on the Chrome Web Store yet.
 
-**From source.** Needs Node.js `^22.12`, `^24` or `>=26` and pnpm 10.33 (`corepack enable`, or
-`npm install -g pnpm@10.33.0` where Node ships without Corepack, as Node 25+ does):
+<details>
+<summary>Build from source</summary>
+
+Needs Node.js `^22.12`, `^24` or `>=26` and pnpm 10.33 (`corepack enable`, or
+`npm install -g pnpm@10.33.0` on Node 25+, which no longer ships Corepack).
 
 ```sh
 pnpm install
 pnpm build
 ```
 
-Then load `.output/chrome-mv3` as above.
+Then load `.output/chrome-mv3` as in step 3.
+
+</details>
+
+## Features
+
+- **Live preview**: hover or arrow through themes; nothing is saved until you apply.
+- **Built-in themes** from Monkeytype and friends; [add one](CONTRIBUTING.md#adding-a-built-in-theme) in a short pull request.
+- **Favorites and Random**: star the themes you like, or let the picker choose.
+- **Custom themes**: eight colors, a readability check, and shareable `xc1:` codes.
+- **Light and dark pairing**: one theme, or a pair that follows X's display setting.
+- **Type**: swap X's font and scale the text.
+
+<img src="docs/screenshots/themes.png" width="560" alt="Eight built-in themes applied to the same profile">
+
+<img src="docs/screenshots/editor.png" width="560" alt="The custom theme editor with its readability check">
 
 ## Usage
 

@@ -4,6 +4,7 @@
 // picker's shadow root open, so the script can click inside it.
 // Usage: node scripts/screenshots.mjs
 import { spawnSync } from 'node:child_process';
+import { renameSync } from 'node:fs';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -71,9 +72,9 @@ for (const theme of SHOWCASE) {
   });
 }
 const grid = await context.newPage();
-await grid.setViewportSize({ width: 1280, height: 1600 });
+await grid.setViewportSize({ width: 960, height: 1200 });
 await grid.setContent(
-  `<style>html,body{margin:0;background:#111}main{display:grid;grid-template-columns:repeat(2,640px);grid-auto-rows:400px;width:1280px}figure{position:relative;margin:0;overflow:hidden}img{display:block;width:640px;height:400px}figcaption{position:absolute;left:14px;bottom:14px;padding:5px 11px;border-radius:999px;background:#000b;color:#fff;font:600 15px/1.2 system-ui,sans-serif}</style><main>${tiles
+  `<style>html,body{margin:0;background:#111}main{display:grid;grid-template-columns:repeat(2,480px);grid-auto-rows:300px;width:960px}figure{position:relative;margin:0;overflow:hidden}img{display:block;width:480px;height:300px}figcaption{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;background:#000b;color:#fff;font:600 13px/1.2 system-ui,sans-serif}</style><main>${tiles
     .map(
       (t) =>
         `<figure><img src="data:image/png;base64,${t.png}"><figcaption>${t.name}</figcaption></figure>`,
@@ -82,6 +83,27 @@ await grid.setContent(
 );
 await grid.screenshot({ path: path.join(outDir, 'themes.png') });
 await grid.close();
+
+/** Runs ffmpeg; warns and returns false instead of failing when it is missing. */
+function ffmpeg(args, output) {
+  const run = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...args, output], {
+    stdio: 'inherit',
+  });
+  const ok = !run.error && run.status === 0;
+  if (!ok) console.warn(`ffmpeg failed or is missing; ${output} not written`);
+  return ok;
+}
+
+/** Rewrites a screenshot as a 256-color PNG, about a third of the size for flat UI. */
+function shrinkPng(file) {
+  const tmp = `${file}.tmp.png`;
+  if (
+    ffmpeg(['-i', file, '-vf', 'split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none'], tmp)
+  ) {
+    renameSync(tmp, file);
+  }
+}
+shrinkPng(path.join(outDir, 'themes.png'));
 
 // The logged-out upsell fades in after a few seconds; reload and shoot before it appears.
 async function fresh() {
@@ -103,23 +125,17 @@ for (const [i, theme] of SHOWCASE.entries()) {
   await page.waitForTimeout(250);
   await page.screenshot({ path: path.join(frames, `f${String(i).padStart(2, '0')}.png`) });
 }
-const gif = spawnSync(
-  'ffmpeg',
+// Each frame is a different theme, so each gets its own palette. 720px: the README's width.
+ffmpeg(
   [
-    ...['-y', '-loglevel', 'error', '-framerate', '1.2', '-i', path.join(frames, 'f%02d.png')],
-    ...['-fps_mode', 'passthrough'],
-    // Each frame is a different theme, so each gets its own palette.
-    ...[
-      '-vf',
-      'scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=single[p];[b][p]paletteuse=new=1',
-    ],
-    ...['-loop', '0', path.join(outDir, 'preview.gif')],
+    ...['-framerate', '1.2', '-i', path.join(frames, 'f%02d.png'), '-fps_mode', 'passthrough'],
+    '-vf',
+    'scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=single[p];[b][p]paletteuse=new=1',
+    ...['-loop', '0'],
   ],
-  { stdio: 'inherit' },
+  path.join(outDir, 'preview.gif'),
 );
 await rm(frames, { recursive: true, force: true });
-if (gif.error || gif.status !== 0)
-  console.warn('ffmpeg failed or is missing; preview.gif not written');
 
 // editor.png: the custom theme editor with its readability check.
 await fresh();
@@ -129,6 +145,7 @@ await page.waitForTimeout(400);
 await page.locator('#xc-picker .report').evaluate((el) => el.scrollIntoView({ block: 'center' }));
 await page.waitForTimeout(200);
 await page.screenshot({ path: path.join(outDir, 'editor.png') });
+shrinkPng(path.join(outDir, 'editor.png'));
 
 await context.close();
 console.log(
