@@ -115,6 +115,48 @@ test('the landing username button follows the palette, empty and filled', async 
   expect(await paint()).toEqual([rgb(r.text), rgb(r.page)]);
 });
 
+test("the composer's Edit overlay keeps its label readable in dark and light themes", async ({
+  page,
+  setSettings,
+}) => {
+  // The logged-in composer uses X's blurredDark button variant over a media preview.
+  await page.route(PROFILE, (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><style>
+        body { background: white; }
+        :root { --x-black-40: rgb(0 0 0 / 40%); --x-fg-on-color: white; }
+        .bg-black-40 { background-color: var(--x-black-40); }
+        .hover\\:bg-black-50:hover { background-color: var(--x-black-50); }
+        .bg-btn-destructive { background-color: var(--x-btn-destructive); }
+        .text-on-color { color: var(--x-fg-on-color); }
+      </style>
+      <button class="x-button bg-black-40 text-on-color hover:bg-black-50"
+        aria-label="Edit photo.jpg">Edit</button>
+      <button class="x-button bg-btn-destructive text-on-color">Delete</button>`,
+    }),
+  );
+  await page.goto(PROFILE);
+  const edit = page.getByRole('button', { name: 'Edit photo.jpg' });
+  const remove = page.getByRole('button', { name: 'Delete' });
+  for (const theme of ['nord', 'serika']) {
+    const r = roles(theme);
+    const [ink, fill] = r.dark ? [r.text, r.page] : [r.page, r.text];
+    await setSettings({ enabled: true, scheme: 'single', theme });
+    await expect(edit).toHaveCSS('color', rgb(ink));
+    await expect(edit).toHaveCSS('background-color', rgb(fill));
+    expect(contrast(ink, fill)).toBeGreaterThanOrEqual(4.5);
+    await expect(remove).toHaveCSS('color', rgb(r.onDanger));
+  }
+  await edit.hover();
+  await expect(edit).not.toHaveCSS('background-color', rgb(roles('serika').text));
+  await expect(edit).toHaveCSS('color', rgb(roles('serika').page));
+  await remove.hover();
+  await setSettings({ enabled: false });
+  await expect(edit).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(edit).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.4)');
+});
+
 test("the root and canvas take the theme background, not X's own", async ({
   page,
   setSettings,

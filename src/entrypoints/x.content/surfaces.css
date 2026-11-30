@@ -300,6 +300,18 @@ html:root[data-xc] [class*="var(--x-toast-bg)"] {
 }
 
 /*
+ * X's dark overlay buttons (including the composer's media Edit button) use text-on-color,
+ * which the theme pairs with the danger fill, not a dark scrim. Use the palette's dark and
+ * light ends together here; an opaque fill keeps the label readable over light media too.
+ */
+html:root[data-xc] .x-button.bg-black-40.text-on-color {
+  --x-fg-on-color: var(--xc-light-end);
+  --x-black-40: var(--xc-dark-end);
+  --x-black-50: color-mix(in oklab, var(--xc-dark-end) 92%, black);
+  --x-black-60: color-mix(in oklab, var(--xc-dark-end) 84%, black);
+}
+
+/*
  * Logged-out landing page: the username form's submit button is gray while empty and
  * black/white once filled, both hard-coded palette steps. Keyed on the form's action and the
  * username field, the only stable hooks it has.
