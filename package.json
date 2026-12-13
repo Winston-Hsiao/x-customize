@@ -31,9 +31,9 @@
     "postinstall": "wxt prepare"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@playwright/test": "1.65.1",
-    "@types/chrome": "0.3.9",
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.2",
+    "@types/chrome": "0.3.10",
     "@types/node": "26.6.11",
     "fast-check": "4.11.0",
     "happy-dom": "21.0.4",
